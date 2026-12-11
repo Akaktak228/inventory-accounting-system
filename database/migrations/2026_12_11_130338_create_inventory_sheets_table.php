@@ -13,6 +13,23 @@ return new class extends Migration
     {
         Schema::create('inventory_sheets', function (Blueprint $table) {
             $table->id();
+            $table->string('number')->unique();
+
+            $table->foreignId('department_id')
+                ->constrained()
+                ->restrictOnDelete();
+
+            $table->foreignId('room_id')
+                ->constrained('users')
+                ->restrictOnDelete();
+
+            $table->foreignId('created_id')
+                ->constrained()
+                ->restrictOnDelete();
+
+            $table->string('status')->default('open');
+            $table->timestamp('opened_at')->nullable();
+            $table->timestamp('closed_at')->nullable();
             $table->timestamps();
         });
     }

@@ -13,6 +13,15 @@ return new class extends Migration
     {
         Schema::create('inventory_items', function (Blueprint $table) {
             $table->id();
+            $table->string('inventory_number')->unique();
+            $table->string('name');
+            $table->text('description')->nullable();
+
+            $table->foreignId('room_id')
+                ->constrained()
+                ->restrictOnDelete();
+
+            $table->string('condition')->default('good');
             $table->timestamps();
         });
     }

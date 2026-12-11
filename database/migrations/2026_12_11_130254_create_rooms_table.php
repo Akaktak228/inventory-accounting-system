@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('rooms', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('department_id')
+                ->constrained()
+                ->restrictOnDelete();
+            $table->string('name');
+            $table->string('location')->nullable();
             $table->timestamps();
         });
     }
