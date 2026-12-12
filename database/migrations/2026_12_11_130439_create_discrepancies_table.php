@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
 
             $table->foreignId('inventory_line_id')
-                ->constrained()
+                ->constrained('inventory_lines')
                 ->cascadeOnDelete();
 
             $table->string('type');
@@ -36,6 +36,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('dispscrepancies');
+        Schema::dropIfExists('discrepancies');
     }
 };

@@ -15,17 +15,17 @@ return new class extends Migration
             $table->id();
 
             $table->foreignId('inventory_sheet_id')
-                ->constrained()
+                ->constrained('inventory_sheets')
                 ->cascadeOnDelete();
 
             $table->foreignId('inventory_item_id')
                 ->nullable()
-                ->constrained()
+                ->constrained('inventory_items')
                 ->cascadeOnDelete();
 
             $table->string('inventory_number_snapshot');
             $table->string('item_name_snapshot');
-            $table->string('accounting_room_snapshot');
+            $table->string('accounting_room_snapshot')->nullable();
 
             $table->foreignId('actual_room_id')
                 ->nullable()
@@ -34,6 +34,7 @@ return new class extends Migration
 
             $table->string('presence_status')->nullable();
             $table->string('inspection_status')->default('pending');
+
             $table->string('condition')->nullable();
 
             $table->unsignedInteger('version')->default(1);
@@ -47,7 +48,7 @@ return new class extends Migration
 
             $table->unique([
                 'inventory_sheet_id',
-                'inventory_number_snapshot'
+                'inventory_item_id'
             ]);
         });
     }

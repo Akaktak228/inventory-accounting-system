@@ -18,7 +18,7 @@ return new class extends Migration
             $table->text('description')->nullable();
 
             $table->foreignId('room_id')
-                ->constrained()
+                ->constrained('rooms')
                 ->restrictOnDelete();
 
             $table->string('condition')->default('good');

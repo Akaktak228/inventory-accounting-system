@@ -16,18 +16,19 @@ return new class extends Migration
             $table->string('number')->unique();
 
             $table->foreignId('department_id')
-                ->constrained()
+                ->constrained('departments')
                 ->restrictOnDelete();
 
             $table->foreignId('room_id')
-                ->constrained('users')
+                ->nullable()
+                ->constrained('rooms')
                 ->restrictOnDelete();
 
             $table->foreignId('created_id')
-                ->constrained()
+                ->constrained('users')
                 ->restrictOnDelete();
 
-            $table->string('status')->default('open');
+            $table->string('status')->default('draft');
             $table->timestamp('opened_at')->nullable();
             $table->timestamp('closed_at')->nullable();
             $table->timestamps();

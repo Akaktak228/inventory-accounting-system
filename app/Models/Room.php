@@ -24,4 +24,14 @@ class Room extends Model
         return $this->hasMany(InventoryItem::class);
     }
 
+    public function inventorySheets(): HasMany
+    {
+        return $this->hasMany(InventorySheet::class);
+    }
+
+    public function actualInventoryLines(): HasMany
+    {
+        return $this->hasMany(InventoryLines::class, 'actual_room_id');
+    }
+
 }

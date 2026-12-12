@@ -19,6 +19,8 @@ return new class extends Migration
             $table->string('name');
             $table->string('location')->nullable();
             $table->timestamps();
+
+            $table->unique(['department_id','name']);
         });
     }
 
