@@ -4,12 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Department;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class DepartmentController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         $departments = Department::withCount('rooms')
@@ -19,21 +17,15 @@ class DepartmentController extends Controller
         return view('departments.index', compact('departments'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         return view('departments.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' =>['required', 'string', 'max:255', 'unique:departments,name'],
+            'name' => ['required', 'string', 'max:255', 'unique:departments,name'],
             'description' => ['nullable', 'string'],
         ]);
 
@@ -41,20 +33,14 @@ class DepartmentController extends Controller
 
         return redirect()
             ->route('departments.index')
-            ->with('success', 'Поздразделение успешно добавлено.');
+            ->with('success', 'Подразделение успешно добавлено.');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Department $department)
     {
         return view('departments.edit', compact('department'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Department $department)
     {
         $validated = $request->validate([
@@ -71,12 +57,9 @@ class DepartmentController extends Controller
 
         return redirect()
             ->route('departments.index')
-            ->with('success', 'Подразделение обновлео.');
+            ->with('success', 'Подразделение обновлено.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Department $department)
     {
         if ($department->rooms()->exists()) {
@@ -89,7 +72,7 @@ class DepartmentController extends Controller
         $department->delete();
 
         return redirect()
-            ->route('$departments.index')
+            ->route('departments.index')
             ->with('success', 'Подразделение удалено.');
     }
 }

@@ -5,16 +5,17 @@ namespace App\Http\Controllers;
 use App\Models\Department;
 use App\Models\InventoryItem;
 use App\Models\InventorySheet;
-use Illuminate\Http\Request;
+use App\Models\Room;
+use App\Models\User;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        $departmentCount = Department::count();
+        $departmentsCount = Department::count();
         $roomsCount = Room::count();
         $itemsCount = InventoryItem::count();
-        $userCount = User::count();
+        $usersCount = User::count();
 
         $activeSheetsCount = InventorySheet::where(
             'status',
@@ -35,11 +36,11 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
-        return view('dashboard',compact(
-            'departmentCount',
+        return view('dashboard', compact(
+            'departmentsCount',
             'roomsCount',
             'itemsCount',
-            'userCount',
+            'usersCount',
             'activeSheetsCount',
             'closedSheetsCount',
             'recentSheets'
