@@ -52,6 +52,8 @@
                         </option>
                     @endforeach
                 </select>
+
+
             </div>
 
             <div>
@@ -63,6 +65,7 @@
                     name="room_id"
                     class="w-full rounded-lg border border-slate-300 px-4 py-3"
                 >
+
                     <option value="">Все помещения подразделения</option>
 
                     @foreach($rooms as $room)
