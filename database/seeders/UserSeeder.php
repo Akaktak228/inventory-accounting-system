@@ -12,7 +12,7 @@ class UserSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'admin@mail.com'],
             [
-                'name' => 'Администратор',
+                'name' => 'Владимир Рябков',
                 'password' => 'password',
                 'role' => 'admin',
                 'is_blocked' => false,
@@ -22,8 +22,8 @@ class UserSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'chairman@mail.com'],
             [
-                'name' => 'Председатель комиссии',
-                'password' => 'password123',
+                'name' => 'Павел Рыбьев',
+                'password' => 'password',
                 'role' => 'chairman',
                 'is_blocked' => false,
             ]
@@ -32,7 +32,7 @@ class UserSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'employee@mail.com'],
             [
-                'name' => 'Сотрудник организации',
+                'name' => 'Георгий Иванов',
                 'password' => 'password',
                 'role' => 'employee',
                 'is_blocked' => false,
