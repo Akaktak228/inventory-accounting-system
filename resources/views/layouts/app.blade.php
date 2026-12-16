@@ -11,11 +11,11 @@
 
 <body class="min-h-screen bg-slate-100 text-slate-800">
 
-<header class="bg-slate-900 text-white shadow-lg">
+<header class="bg-blue-900 text-white shadow-lg">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
         <a href="{{ route('dashboard') }}" class="text-xl font-bold">
-            Inventory System
+            Система инвентеризации
         </a>
 
         <nav class="flex flex-wrap items-center gap-5 text-sm">
