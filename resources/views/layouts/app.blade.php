@@ -15,7 +15,11 @@
     <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
         <a href="{{ route('dashboard') }}" class="text-xl font-bold">
+<<<<<<< HEAD
             Система инвентеризации
+=======
+            Система Инвертаризации
+>>>>>>> 55c4ef6b85a0bc46310dcdbf7255411f4fce0a52
         </a>
 
         <nav class="flex flex-wrap items-center gap-5 text-sm">
