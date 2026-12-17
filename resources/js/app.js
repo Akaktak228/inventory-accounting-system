@@ -1,3 +1,4 @@
+import './slider-script.js'
 document.addEventListener('DOMContentLoaded', () => {
 
     const departmentSelect = document.querySelector('#department_id');
@@ -56,3 +57,6 @@ document.addEventListener('DOMContentLoaded', () => {
         updateRoomField();
     });
 });
+
+
+
