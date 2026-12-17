@@ -3,31 +3,16 @@
 @section('title', 'Главная')
 
 @section('content')
-
-    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <div class="relative mb-8 overflow-hidden rounded-3xl bg-slate-900 shadow-lg">
-            <img src="{{ asset('images/banner.jpg') }}" alt="Инвентаризация имущества" class="h-64 w-full object-cover object-center opacity-75 sm:h-80 transition-transform duration-700 hover:scale-105">
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent"></div>
-            <div class="absolute bottom-0 left-0 p-6 sm:p-10">
-                <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                    Главная панель
-                </h1>
-                <p class="mt-2 max-w-2xl text-sm text-slate-200 sm:text-base">
-                    Общая информация о состоянии инвентаризации организации.
-                </p>
-            </div>
-        </div>
-
-        <div id="inventory-slider" class="relative mb-8 overflow-hidden rounded-3xl bg-slate-100 shadow-lg group">
+    <div id="inventory-slider" class="relative mb-8 overflow-hidden rounded-3xl bg-slate-100 shadow-lg group">
             <div class="relative h-64 sm:h-80 lg:h-96">
                 <div class="slider-slide absolute inset-0 opacity-100 transition-opacity duration-700">
-                    <img src="{{ asset('images/slide-1.webp') }}" alt="Сотрудник проводит инвентаризацию" class="h-full w-full object-contain bg-white">
+                    <img src="{{ asset('images/slide-1.jpg') }}" alt="Сотрудник проводит инвентаризацию" class="h-full w-full object-contain bg-white">
                     <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/90 to-transparent px-6 pb-8 pt-20 sm:px-10">
                         <h2 class="text-xl font-bold text-white sm:text-2xl">
-                            Современная инвентаризация
+                            Главная панель
                         </h2>
                         <p class="mt-2 text-sm text-slate-200 sm:text-base">
-                            Удобный учёт имущества с использованием современных технологий.
+                            Общая информация о состоянии инвентаризации организации.
                         </p>
                     </div>
                 </div>
@@ -183,5 +168,4 @@
             </div>
         </div>
     </div>
-
 @endsection
