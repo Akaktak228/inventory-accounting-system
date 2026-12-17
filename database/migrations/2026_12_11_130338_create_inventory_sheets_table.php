@@ -24,7 +24,7 @@ return new class extends Migration
                 ->constrained('rooms')
                 ->restrictOnDelete();
 
-            $table->foreignId('created_id')
+            $table->foreignId('created_by')
                 ->constrained('users')
                 ->restrictOnDelete();
 
