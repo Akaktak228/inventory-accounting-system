@@ -14,7 +14,7 @@
 
         <a
             href="{{ route('inventory-items.create') }}"
-            class="rounded-lg bg-blue-600 px-5 py-3 text-white"
+            class="rounded-lg bg-blue-600 px-5 py-3 text-white hover:bg-blue-700"
         >
             Добавить имущество
         </a>
