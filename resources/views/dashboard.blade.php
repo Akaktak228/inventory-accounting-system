@@ -65,50 +65,65 @@
             </div>
         </div>
 
-
-        <div class="mt-8 rounded-2xl bg-white p-6 shadow-sm border border-slate-100">
-            <h2 class="mb-5 text-xl font-bold text-slate-900">
-                Последние инвентаризационные ведомости
-            </h2>
+        <div class="mt-8 overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+                <h2 class="text-base font-semibold text-slate-900">
+                    Последние инвентаризационные ведомости
+                </h2>
+                <a href="{{ route('inventory-sheets.index') }}" class="text-sm font-medium text-blue-600 transition hover:text-blue-700">
+                    Все ведомости
+                </a>
+            </div>
 
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm">
-                    <thead class="border-b bg-slate-50 text-slate-600">
+                    <thead class="border-b border-slate-200 bg-slate-50/80 text-xs uppercase tracking-wider text-slate-500">
                     <tr>
-                        <th class="p-3 font-semibold">Номер</th>
-                        <th class="p-3 font-semibold">Подразделение</th>
-                        <th class="p-3 font-semibold">Помещение</th>
-                        <th class="p-3 font-semibold">Статус</th>
-                        <th class="p-3 font-semibold">Создатель</th>
+                        <th class="px-6 py-3 font-medium">Номер</th>
+                        <th class="px-6 py-3 font-medium">Подразделение</th>
+                        <th class="px-6 py-3 font-medium">Помещение</th>
+                        <th class="px-6 py-3 font-medium">Статус</th>
+                        <th class="px-6 py-3 font-medium">Создатель</th>
                     </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100">
+                    <tbody class="divide-y divide-slate-200">
                     @forelse($recentSheets as $sheet)
-                        <tr class="hover:bg-slate-50/50 transition-colors">
-                            <td class="p-3">
-                                <a
-                                    href="{{ route('inventory-sheets.show', $sheet) }}"
-                                    class="font-semibold text-blue-600 hover:underline"
-                                >
-                                    {{ $sheet->number }}
+                        <tr class="transition-colors hover:bg-slate-50">
+                            <td class="px-6 py-3.5 font-mono text-xs font-semibold">
+                                <a href="{{ route('inventory-sheets.show', $sheet) }}" class="text-blue-600 hover:underline">
+                                    #{{ $sheet->number }}
                                 </a>
                             </td>
-                            <td class="p-3 text-slate-700">
+                            <td class="px-6 py-3.5 font-medium text-slate-900">
                                 {{ $sheet->department->name }}
                             </td>
-                            <td class="p-3 text-slate-700">
+                            <td class="px-6 py-3.5 text-slate-600">
                                 {{ $sheet->room?->name ?? 'Все помещения подразделения' }}
                             </td>
-                            <td class="p-3 text-slate-700">
+                            <td class="px-6 py-3.5">
+                                @php
+                                    $isClosed = in_array(mb_strtolower($sheet->status), ['closed', 'completed', 'завершена', 'закрыта']);
+                                @endphp
+                                <span @class([
+                                'inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset',
+                                'bg-emerald-50 text-emerald-700 ring-emerald-600/20' => $isClosed,
+                                'bg-blue-50 text-blue-700 ring-blue-600/20' => !$isClosed,
+                            ])>
+                                <span @class([
+                                    'h-1.5 w-1.5 rounded-full',
+                                    'bg-emerald-600' => $isClosed,
+                                    'bg-blue-600' => !$isClosed,
+                                ])></span>
                                 {{ $sheet->status }}
+                            </span>
                             </td>
-                            <td class="p-3 text-slate-700">
+                            <td class="px-6 py-3.5 text-slate-600">
                                 {{ $sheet->creator->name }}
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="p-5 text-center text-slate-500">
+                            <td colspan="5" class="px-6 py-8 text-center text-sm text-slate-500">
                                 Ведомостей пока нет.
                             </td>
                         </tr>
@@ -117,6 +132,7 @@
                 </table>
             </div>
         </div>
+
     </div>
 
 @endsection

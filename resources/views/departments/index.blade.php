@@ -18,73 +18,80 @@
         </a>
     </div>
 
-    <div class="overflow-hidden rounded-xl bg-white shadow">
-        <table class="w-full text-left text-sm">
-
-            <thead class="bg-slate-50 text-slate-600">
-            <tr>
-                <th class="p-4">Название</th>
-                <th class="p-4">Описание</th>
-                <th class="p-4">Количество помещений</th>
-                <th class="p-4">Действия</th>
-            </tr>
-            </thead>
-
-            <tbody>
-            @forelse($departments as $department)
-                <tr class="border-t">
-                    <td class="p-4 font-medium">
-                        {{ $department->name }}
-                    </td>
-
-                    <td class="p-4">
-                        {{ $department->description ?: '—' }}
-                    </td>
-
-                    <td class="p-4">
-                        {{ $department->rooms_count }}
-                    </td>
-
-                    <td class="p-4">
-                        <div class="flex gap-3">
-
-                            <a
-                                href="{{ route('departments.edit', $department) }}"
-                                class="text-blue-600 hover:underline"
-                            >
-                                Изменить
-                            </a>
-
-                            <form
-                                action="{{ route('departments.destroy', $department) }}"
-                                method="POST"
-                                onsubmit="return confirm('Удалить подразделение?')"
-                            >
-                                @csrf
-                                @method('DELETE')
-
-                                <button class="text-red-600 hover:underline">
-                                    Удалить
-                                </button>
-                            </form>
-
-                        </div>
-                    </td>
-                </tr>
-            @empty
+    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+                <thead class="border-b border-slate-200 bg-slate-50/80 text-xs uppercase tracking-wider text-slate-500">
                 <tr>
-                    <td colspan="4" class="p-6 text-center text-slate-500">
-                        Подразделений пока нет.
-                    </td>
+                    <th class="px-5 py-3.5 font-medium">Название</th>
+                    <th class="px-5 py-3.5 font-medium">Описание</th>
+                    <th class="px-5 py-3.5 text-right font-medium">Помещений</th>
+                    <th class="px-5 py-3.5 text-right font-medium">Действия</th>
                 </tr>
-            @endforelse
-            </tbody>
+                </thead>
 
-        </table>
-    </div>
+                <tbody class="divide-y divide-slate-200">
+                @forelse($departments as $department)
+                    <tr class="transition-colors hover:bg-slate-50">
+                        <td class="px-5 py-3.5 font-medium text-slate-900">
+                            {{ $department->name }}
+                        </td>
 
-    <div class="mt-5">
-        {{ $departments->links() }}
+                        <td class="max-w-md px-5 py-3.5 text-slate-600">
+                            @if($department->description)
+                                <span class="line-clamp-2">{{ $department->description }}</span>
+                            @else
+                                <span class="text-slate-400">—</span>
+                            @endif
+                        </td>
+
+                        <td class="px-5 py-3.5 text-right font-medium tabular-nums text-slate-700">
+                            {{ $department->rooms_count }}
+                        </td>
+
+                        <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                            <div class="inline-flex items-center justify-end gap-2">
+                                <a
+                                    href="{{ route('departments.edit', $department) }}"
+                                    class="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900"
+                                >
+                                    Изменить
+                                </a>
+
+                                <form
+                                    action="{{ route('departments.destroy', $department) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Удалить подразделение?')"
+                                >
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button
+                                        type="submit"
+                                        class="inline-flex items-center rounded-lg border border-transparent px-3 py-1.5 text-xs font-medium text-red-600 transition hover:border-red-200 hover:bg-red-50"
+                                    >
+                                        Удалить
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="4" class="px-5 py-10 text-center text-sm text-slate-500">
+                            Подразделений пока нет.
+                        </td>
+                    </tr>
+                @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        @if($departments->hasPages())
+            <div class="border-t border-slate-200 bg-slate-50/50 px-5 py-3.5">
+                {{ $departments->links() }}
+            </div>
+        @endif
     </div>
 
 @endsection

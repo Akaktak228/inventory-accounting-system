@@ -23,79 +23,90 @@
         @endif
     </div>
 
-    <div class="overflow-x-auto rounded-xl bg-white shadow">
-
-        <table class="w-full text-left text-sm">
-            <thead class="bg-slate-50">
-            <tr>
-                <th class="p-4">Номер</th>
-                <th class="p-4">Подразделение</th>
-                <th class="p-4">Помещение</th>
-                <th class="p-4">Объектов</th>
-                <th class="p-4">Статус</th>
-                <th class="p-4">Дата создания</th>
-                <th class="p-4">Действие</th>
-            </tr>
-            </thead>
-
-            <tbody>
-            @forelse($sheets as $sheet)
-                <tr class="border-t">
-                    <td class="p-4 font-semibold">
-                        {{ $sheet->number }}
-                    </td>
-
-                    <td class="p-4">
-                        {{ $sheet->department->name }}
-                    </td>
-
-                    <td class="p-4">
-                        {{ $sheet->room?->name ?? 'Все помещения подразделения' }}
-                    </td>
-
-                    <td class="p-4">{{ $sheet->lines_count }}</td>
-
-                    <td class="p-4">
-                        @if($sheet->status === 'in_progress')
-                            <span class="rounded-full bg-blue-100 px-3 py-1 text-blue-700">
-                                В процессе
-                            </span>
-                        @elseif($sheet->status === 'closed')
-                            <span class="rounded-full bg-green-100 px-3 py-1 text-green-700">
-                                Завершена
-                            </span>
-                        @else
-                            <span class="rounded-full bg-slate-100 px-3 py-1 text-slate-700">
-                                Черновик
-                            </span>
-                        @endif
-                    </td>
-
-                    <td class="p-4">
-                        {{ $sheet->created_at->format('d.m.Y') }}
-                    </td>
-
-                    <td class="p-4">
-                        <a
-                            href="{{ route('inventory-sheets.show', $sheet) }}"
-                            class="text-blue-600 hover:underline"
-                        >
-                            Открыть
-                        </a>
-                    </td>
-                </tr>
-            @empty
+    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+                <thead class="border-b border-slate-200 bg-slate-50/80 text-xs uppercase tracking-wider text-slate-500">
                 <tr>
-                    <td colspan="7" class="p-6 text-center text-slate-500">
-                        Инвентаризационных ведомостей пока нет.
-                    </td>
+                    <th class="px-5 py-3.5 font-medium">Номер</th>
+                    <th class="px-5 py-3.5 font-medium">Подразделение</th>
+                    <th class="px-5 py-3.5 font-medium">Помещение</th>
+                    <th class="px-5 py-3.5 text-right font-medium">Объектов</th>
+                    <th class="px-5 py-3.5 font-medium">Статус</th>
+                    <th class="px-5 py-3.5 font-medium">Дата создания</th>
+                    <th class="px-5 py-3.5 text-right font-medium">Действие</th>
                 </tr>
-            @endforelse
-            </tbody>
-        </table>
+                </thead>
 
+                <tbody class="divide-y divide-slate-200">
+                @forelse($sheets as $sheet)
+                    <tr class="transition-colors hover:bg-slate-50">
+                        <td class="px-5 py-3.5 font-mono text-xs font-semibold">
+                            <a href="{{ route('inventory-sheets.show', $sheet) }}" class="text-blue-600 hover:underline">
+                                #{{ $sheet->number }}
+                            </a>
+                        </td>
+
+                        <td class="px-5 py-3.5 font-medium text-slate-900">
+                            {{ $sheet->department->name }}
+                        </td>
+
+                        <td class="px-5 py-3.5 text-slate-600">
+                            {{ $sheet->room?->name ?? 'Все помещения подразделения' }}
+                        </td>
+
+                        <td class="px-5 py-3.5 text-right font-medium tabular-nums text-slate-700">
+                            {{ $sheet->lines_count }}
+                        </td>
+
+                        <td class="px-5 py-3.5 whitespace-nowrap">
+                            @if($sheet->status === 'in_progress')
+                                <span class="inline-flex items-center gap-1.5 rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-600/20">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+                                    В процессе
+                                </span>
+                            @elseif($sheet->status === 'closed')
+                                <span class="inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
+                                    Завершена
+                                </span>
+                            @else
+                                <span class="inline-flex items-center gap-1.5 rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-600 ring-1 ring-inset ring-slate-500/20">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-slate-500"></span>
+                                    Черновик
+                                </span>
+                            @endif
+                        </td>
+
+                        <td class="px-5 py-3.5 tabular-nums text-slate-500">
+                            {{ $sheet->created_at->format('d.m.Y') }}
+                        </td>
+
+                        <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                            <a
+                                href="{{ route('inventory-sheets.show', $sheet) }}"
+                                class="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900"
+                            >
+                                Открыть
+                            </a>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="7" class="px-5 py-10 text-center text-sm text-slate-500">
+                            Инвентаризационных ведомостей пока нет.
+                        </td>
+                    </tr>
+                @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        @if($sheets->hasPages())
+            <div class="border-t border-slate-200 bg-slate-50/50 px-5 py-3.5">
+                {{ $sheets->links() }}
+            </div>
+        @endif
     </div>
-
-    <div class="mt-5">{{ $sheets->links() }}</div>
 
 @endsection
